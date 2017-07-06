@@ -23,7 +23,7 @@ https://github.com/SCOREC/core
     make install
 
 ## netCDF (optional)
-NetCDF is required to convert all SeisSol meshes.
+NetCDF is required to convert old SeisSol meshes.
 
 http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
@@ -59,20 +59,17 @@ Where `<mpi-name>` is the name us set `PQUAL` to in the Simmetrix Makefile.
 
 # Getting PUMGen
 
-    git clone --recursive https://github.com/TUM-I5/PUML.git
-    git checkout seissol_converter
-    git submodule update
+    git clone --recursive https://github.com/SeisSol/PUMGen.git
 
 # Compiling PUMGen
 
 Without Simmetrix:
 
-    scons parallelization=mpi \
-         prefixPath=/path/to/hdf5:/path/to/netcdf:/path/to/metis:/path/to/parmetis:/path/to/pumi \
+    scons prefixPath=/path/to/hdf5:/path/to/netcdf:/path/to/pumi \
          cc=mpicc cxx=mpicxx
 
 With Simmetrix:
 
-    scons parallelization=mpi simModSuite=yes mpiLib=<mpi-name> \
-        prefixPath=/path/to/hdf5:/path/to/netcdf:/path/to/metis:/path/to/pumi:/path/to/parmetis/simmetrix \
+    scons simModSuite=yes mpiLib=<mpi-name> \
+        prefixPath=/path/to/hdf5:/path/to/netcdf:/path/to/pumi:/path/to/parmetis/simmetrix \
         cc=mpicc cxx=mpicxx
