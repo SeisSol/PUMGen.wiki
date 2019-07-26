@@ -46,17 +46,18 @@ With Simmetrix support:
     make
     make install
 
-Where `$mpi_name` is the name us set `PQUAL` to in the Simmetrix Makefile (e.g. mpich2 on supermuc2).
+Where `$mpi_name` corresponds to the variable `PQUAL` in the Simmetrix Makefile (e.g. mpich2 on supermuc).
 
 As an illustration, the different path could be:
 
     export myLibs=(set you myLibs here)
-    export SimModelerLib=$myLibs/SimModelerLib/14.0-190617dev/
+    export path_to_SimModeler=$myLibs/SimModelerLib/14.0-190617dev/
     export mpi_name=mpich2
     export path_to_pumi=$myLibs/core/
     export path_to_parmetis=$PARMETIS_INC
-    export path_to_SimModeler_lib=$SimModelerLib/lib/x64_rhel6_gcc44
-    export path_to_SimModeler_include_dir=$SimModelerLib/include
+    export path_to_SimModeler_lib=$path_to_SimModeler/lib/x64_rhel6_gcc44
+    export path_to_SimModeler_include_dir=$path_to_SimModeler/include
+    export path_to_hdf5=$HDF5_BASE
 
 Where $myLibs point to the folder where user libraries are installed.
 
@@ -85,12 +86,12 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
 Without Simmetrix:
 
-    scons prefixPath=/path/to/hdf5:/path/to/pumi:/path/to/parmetis \
+    scons prefixPath=$path_to_hdf5:$path_to_pumi/lib:$path_to_parmetis \
          cc=mpicc cxx=mpicxx
 
 With Simmetrix:
 
-    scons simModSuite=yes mpiLib=<mpi-name> \
-        prefixPath=/path/to/hdf5:/path/to/pumi:/path/to/parmetis:/path/to/simmetrix \
-        cc=mpicc cxx=mpicxx
+    scons simModSuite=yes mpiLib=$mpi_name \
+        prefixPath=$path_to_hdf5:$path_to_pumi/lib:$path_to_SimModeler:$path_to_parmetis \
+        cc=mpicc cxx=mpiCC
 
