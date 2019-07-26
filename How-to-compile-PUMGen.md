@@ -10,15 +10,7 @@ http://www.hdfgroup.org/HDF5/release/obtainsrc.html
     make install
 
 ## Simmetrix (optional)
-The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the Sim Modeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/support_area/Support.php. The master requires at least version 10.0-161210.
-
-Extract all packages into a single directory and compile MPI wrapper for your MPI version:
-
-    cd code/PartitionWrapper
-    cp Makefile.custom Makefile
-    # Edit the Makefile and change PQUAL, CC and CXX to match your system
-    make PARALLEL=mpi
-    cp lib/libSimPartitionWrapper-*.a ../../lib/x64_rhel6_gcc44/
+The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the Sim Modeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/support_area/Support.php. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. The master requires at least version 10.0-161210.
 
 ## PUMI
 https://github.com/SCOREC/core
