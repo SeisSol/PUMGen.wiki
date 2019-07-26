@@ -95,3 +95,4 @@ With Simmetrix:
         prefixPath=$path_to_hdf5:$path_to_pumi:$path_to_SimModeler:$path_to_parmetis \
         cc=mpicc cxx=mpiCC
 
+Note that this latest step currently does not work with python 3.* and scons3.*.
