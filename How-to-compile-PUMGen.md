@@ -27,7 +27,7 @@ Without Simmetrix support:
     make
     make install
 
-(depending of the mpi environement, you may need to used which mpicxx` instead of which mpiCC`)
+(depending of the mpi environement, you may need to used `which mpicxx` instead of `which mpiCC`)
 
 With Simmetrix support:
 
@@ -42,7 +42,7 @@ With Simmetrix support:
       -DPARMETIS_INCLUDE_DIR=$path_to_parmetis \
       -DSIM_MPI=$mpi_name \
       -DSIMMETRIX_LIB_DIR=$path_to_SimModeler_lib \
-      -DSIMMODSUITE_INCLUDE_DIR=$path_to_SimModeler_include_dir>
+      -DSIMMODSUITE_INCLUDE_DIR=$path_to_SimModeler_include_dir
     make
     make install
 
