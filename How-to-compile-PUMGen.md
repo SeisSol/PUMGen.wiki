@@ -86,12 +86,12 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
 Without Simmetrix:
 
-    scons prefixPath=$path_to_hdf5:$path_to_pumi/lib:$path_to_parmetis \
+    scons prefixPath=$path_to_hdf5:$path_to_pumi:$path_to_parmetis \
          cc=mpicc cxx=mpicxx
 
 With Simmetrix:
 
     scons simModSuite=yes mpiLib=$mpi_name \
-        prefixPath=$path_to_hdf5:$path_to_pumi/lib:$path_to_SimModeler:$path_to_parmetis \
+        prefixPath=$path_to_hdf5:$path_to_pumi:$path_to_SimModeler:$path_to_parmetis \
         cc=mpicc cxx=mpiCC
 
