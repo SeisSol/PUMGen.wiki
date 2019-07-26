@@ -20,40 +20,45 @@ Without Simmetrix support:
     mkdir build && cd build
     cmake .. \
       -DCMAKE_C_COMPILER="`which mpicc`" \
-      -DCMAKE_CXX_COMPILER="`which mpiCC`" \ (or which mpicxx)
+      -DCMAKE_CXX_COMPILER="`which mpiCC`" \ 
       -DCMAKE_C_FLAGS="-O2 -g -Wall" \
       -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_INSTALL_PREFIX=<path to pumi> \
+      -DCMAKE_INSTALL_PREFIX=$path_to_pumi \
       -DENABLE_SIMMETRIX=OFF \
-      -DPARMETIS_INCLUDE_DIR=<path to parmetis> \
+      -DPARMETIS_INCLUDE_DIR=$path_to_parmetis
     make
     make install
+
+(depending of the mpi environement, you may need to used which mpicxx` instead of which mpiCC`)
 
 With Simmetrix support:
 
     mkdir build && cd build
     cmake .. \
       -DCMAKE_C_COMPILER="`which mpicc`" \
-      -DCMAKE_CXX_COMPILER="`which mpiCC`" \ (or which mpicxx)
+      -DCMAKE_CXX_COMPILER="`which mpiCC`" \
       -DCMAKE_C_FLAGS="-O2 -g -Wall" \
       -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_INSTALL_PREFIX=<path to pumi> \
+      -DCMAKE_INSTALL_PREFIX=$path_to_pumi \
       -DENABLE_SIMMETRIX=ON \
-      -DPARMETIS_INCLUDE_DIR=<path to parmetis> \
-      -DSIM_MPI=<mpi-name> \
-      -DSIMMETRIX_LIB_DIR=<path to SimModeler lib> \
-      -DSIMMODSUITE_INCLUDE_DIR=<path to SimModeler include dir>
+      -DPARMETIS_INCLUDE_DIR=$path_to_parmetis \
+      -DSIM_MPI=$mpi_name \
+      -DSIMMETRIX_LIB_DIR=$path_to_SimModeler_lib \
+      -DSIMMODSUITE_INCLUDE_DIR=$path_to_SimModeler_include_dir>
     make
     make install
 
-Where `<mpi-name>` is the name us set `PQUAL` to in the Simmetrix Makefile (e.g. mpich2 on supermuc2).
+Where `$mpi_name` is the name us set `PQUAL` to in the Simmetrix Makefile (e.g. mpich2 on supermuc2).
 
 As an illustration, the different path could be:
 
-    path_to_pumi=$myLibs/core/
-    path_to_parmetis=/lrz/sys/libraries/parmetis/4.0.2/ibmmpi/include
-    path_to_SimModeler_lib=$myLibs/SimModelerLib/14.0-190617dev/lib/x64_rhel6_gcc44
-    path_to_SimModeler_include_dir=$myLibs/SimModelerLib/14.0-190617dev/include
+    export myLibs=(set you myLibs here)
+    export SimModelerLib=$myLibs/SimModelerLib/14.0-190617dev/
+    export mpi_name=mpich2
+    export path_to_pumi=$myLibs/core/
+    export path_to_parmetis=$PARMETIS_INC
+    export path_to_SimModeler_lib=$SimModelerLib/lib/x64_rhel6_gcc44
+    export path_to_SimModeler_include_dir=$SimModelerLib/include
 
 Where $myLibs point to the folder where user libraries are installed.
 
