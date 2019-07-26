@@ -20,12 +20,10 @@ Without Simmetrix support:
     mkdir build && cd build
     cmake .. \
       -DCMAKE_C_COMPILER="`which mpicc`" \
-      -DCMAKE_CXX_COMPILER="`which mpiCC`" \ 
+      -DCMAKE_CXX_COMPILER="`which mpiCC`" \
       -DCMAKE_C_FLAGS="-O2 -g -Wall" \
       -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_INSTALL_PREFIX=$path_to_pumi \
-      -DENABLE_SIMMETRIX=OFF \
-      -DPARMETIS_INCLUDE_DIR=$path_to_parmetis
+      -DCMAKE_INSTALL_PREFIX=$path_to_pumi
     make
     make install
 
