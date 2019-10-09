@@ -80,7 +80,8 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
 # Getting PUMGen
 
-    git clone --recursive https://github.com/SeisSol/PUMGen.git
+    git clone https://github.com/SeisSol/PUMGen.git
+    git submodule update --init
 
 # Compiling PUMGen
 
