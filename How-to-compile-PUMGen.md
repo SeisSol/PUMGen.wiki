@@ -84,7 +84,7 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
 # Compiling PUMGen
 
-## With cmake (recommanded):
+## With cmake (recommended):
 
     mkdir build
     cd build
