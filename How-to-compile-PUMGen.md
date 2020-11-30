@@ -84,8 +84,6 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
 # Compiling PUMGen
 
-## With cmake (recommended):
-
     mkdir build
     cd build
     cmake .. -DCMAKE_PREFIX_PATH=$path_to_pumi -DSIMMETRIX=ON \
@@ -95,17 +93,4 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
 
 pumgen can be compiled with simmetrix using ``-DSIMMETRIX=OFF``.  
 The argument of ``-DCMAKE_C_COMPILER`` and ``-DCMAKE_CXX_COMPILER`` should match the compiler used for pumi.
-
-## With scons:
-
-Without Simmetrix:
-
-    scons prefixPath=$path_to_hdf5:$path_to_pumi:$path_to_parmetis \
-         cc=mpicc cxx=mpicxx
-
-With Simmetrix:
-
-    scons simModSuite=yes mpiLib=$mpi_name \
-        prefixPath=$path_to_hdf5:$path_to_pumi:$path_to_SimModeler:$path_to_parmetis \
-        cc=mpicc cxx=mpiCC
 
