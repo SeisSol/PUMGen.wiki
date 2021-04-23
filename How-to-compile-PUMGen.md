@@ -87,7 +87,8 @@ http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
     mkdir build
     cd build
     cmake .. -DCMAKE_PREFIX_PATH=$path_to_pumi -DSIMMETRIX=ON \
-        -DSIMMETRIX_ROOT=$path_to_SimModeler -DCMAKE_BUILD_TYPE=Release\
+        -DSIMMETRIX_ROOT=$path_to_SimModeler -DSIM_MPI=$mpi_name \
+        -DCMAKE_BUILD_TYPE=Release\
         -DCMAKE_C_COMPILER=icc -DCMAKE_CXX_COMPILER=icpc 
     make -j $ncpu
 
