@@ -17,7 +17,7 @@ Where ncpu can be obtained by:
     ncpu=$(lscpu | grep "^CPU(" | awk '{print $2}')
 
 ## Simmetrix (optional)
-The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the Sim Modeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/support_area/Support.php. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
+The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the Sim Modeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
 
 ## PUMI
 https://github.com/SCOREC/core
