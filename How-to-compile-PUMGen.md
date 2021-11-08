@@ -4,25 +4,26 @@ To compile PUMGen, you need the following libraries:
 
 ## HDF5
 
-(note that on most supercomputers, HDF5 is preinstalled and this step can be skipped if a hdf5/mpi module is loaded).
+Note that on most supercomputers, HDF5 is preinstalled and this step can be skipped if a hdf5/mpi module is loaded.
+Else, see [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-hdf5) for the installation process.
 
-http://www.hdfgroup.org/HDF5/release/obtainsrc.html
+## netCDF (optional/deprecated)
 
-    CC=mpicc ./configure --enable-parallel --prefix=/path/to/hdf5
-    make -j $ncpu
-    make install
-
-Where ncpu can be obtained by:
-
-    ncpu=$(lscpu | grep "^CPU(" | awk '{print $2}')
+NetCDF is required to convert old SeisSol meshes.
+See [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-netcdf) for the installation process. 
 
 ## Simmetrix (optional)
-The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the Sim Modeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
+The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the SimModeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
 
 ## PUMI
-https://github.com/SCOREC/core
 
-Without Simmetrix support:
+Clone PUMI (https://github.com/SCOREC/core) with:
+
+    git submodule update --init
+    git clone https://github.com/SCOREC/core.git
+
+
+Building without Simmetrix support:
 
     mkdir build && cd build
     cmake .. \
@@ -36,7 +37,7 @@ Without Simmetrix support:
 
 (depending of the mpi environement, you may need to used `which mpicxx` instead of `which mpiCC`)
 
-With Simmetrix support:
+Building with Simmetrix support:
 
     mkdir build && cd build
     cmake .. \
@@ -66,30 +67,18 @@ As an illustration, the different path could be:
 
 Where $myLibs point to the folder where user libraries are installed.
 
-## netCDF (optional/deprecated)
-NetCDF is required to convert old SeisSol meshes.
 
-http://www.unidata.ucar.edu/downloads/netcdf/index.jsp (NetCDF-C Releases)
-
-    CPPFLAGS=-I/path/to/hdf5/include CC=mpicc LDFLAGS=-L/path/to/hdf5/lib LIBS=-ldl ./configure --disable-shared --prefix=/path/to/netcdf
-    make -j $ncpu
-    make install
-
-
-
-# Getting PUMGen
-
-    git clone https://github.com/SeisSol/PUMGen.git
-    git submodule update --init
 
 # Compiling PUMGen
 
+    git clone https://github.com/SeisSol/PUMGen.git
+    git submodule update --init
     mkdir build
     cd build
     cmake .. -DCMAKE_PREFIX_PATH=$path_to_pumi -DSIMMETRIX=ON \
         -DSIMMETRIX_ROOT=$path_to_SimModeler -DSIM_MPI=$mpi_name \
         -DCMAKE_BUILD_TYPE=Release\
-        -DCMAKE_C_COMPILER=icc -DCMAKE_CXX_COMPILER=icpc 
+        -DCMAKE_C_COMPILER="`which mpicc`" -DCMAKE_CXX_COMPILER="`which mpiCC`"
     make -j $ncpu
 
 pumgen can be compiled with simmetrix using ``-DSIMMETRIX=OFF``.  
