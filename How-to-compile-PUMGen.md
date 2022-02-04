@@ -15,6 +15,8 @@ See [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-
 ## Simmetrix (optional)
 The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the SimModeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
 
+When compiling with simmetrix, you also need to install easi. Follow the instructions [here](https://easyinit.readthedocs.io/en/latest/getting_started.html).
+
 ## PUMI
 
 Clone PUMI (https://github.com/SCOREC/core) with:
@@ -82,6 +84,4 @@ Where $myLibs point to the folder where user libraries are installed.
 
 pumgen can be compiled without simmetrix using ``-DSIMMETRIX=OFF``.  
 The argument of ``-DCMAKE_C_COMPILER`` and ``-DCMAKE_CXX_COMPILER`` should match the compiler used for pumi.
-
-Note that you need to install easi when compiling with simmetrix. Follow the instructions [here](https://easyinit.readthedocs.io/en/latest/getting_started.html).
 
