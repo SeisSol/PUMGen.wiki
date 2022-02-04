@@ -19,9 +19,8 @@ The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid S
 
 Clone PUMI (https://github.com/SCOREC/core) with:
 
-    git submodule update --init
     git clone https://github.com/SCOREC/core.git
-
+    git submodule update --init
 
 Building without Simmetrix support:
 
@@ -58,10 +57,10 @@ Where `$mpi_name` is the mpi implementation (see the name of the preinstalled li
 As an illustration, the different path could be:
 
     export myLibs=(set your myLibs here)
-    export path_to_SimModeler=$myLibs/SimModelerLib/15.0-200822/
+    export path_to_SimModeler=$myLibs/SimModelerLib/16.0-220101/
     export mpi_name=mpich3
     export path_to_pumi=$myLibs/core/
-    export path_to_SimModeler_lib=$path_to_SimModeler/lib/x64_rhel7_gcc48
+    export path_to_SimModeler_lib=$path_to_SimModeler/lib/x64_rhel8_gcc83
     export path_to_SimModeler_include_dir=$path_to_SimModeler/include
     export path_to_hdf5=$HDF5_BASE
 
