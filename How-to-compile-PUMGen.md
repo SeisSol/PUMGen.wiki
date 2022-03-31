@@ -22,6 +22,7 @@ When compiling with simmetrix, you also need to install easi. Follow the instruc
 Clone PUMI (https://github.com/SCOREC/core) with:
 
     git clone https://github.com/SCOREC/core.git
+    cd core
     git submodule update --init
 
 Building without Simmetrix support:
