@@ -1,4 +1,38 @@
-# Requirements
+# Compiling with spack
+
+## Without Simmetrix support
+
+If spack is recent enough, 
+`./spack install pumgen ~with_simmetrix %gcc@10.2.1` should work straightaway.  
+(you can change `%gcc@10.2.1` with your compiler).  
+If spack is older, then you will need to add the spack_support repository (see below).
+
+## With Simmetrix support
+
+Follow the instructions at:
+https://github.com/SeisSol/seissol-spack-aid/tree/supermuc_NG/spack  
+to add the spack_support repository.
+
+Update (or create) `~/.spack/packages.yaml` as follow, with prefix pointing to the folder where the SimModeler Suite is installed.
+
+```yaml
+packages:
+  simmetrix-simmodsuite:
+    externals:
+    - spec: simmetrix-simmodsuite@17.0-220511
+      prefix: path_to_17.0-220511
+```
+e.g. `path_to_17.0-220511` could be `/import/heisenbug-dump/ulrich/myLibs/SimLib/17.0-220511/`
+
+Finally, install with `./spack install pumgen +with_simmetrix %gcc@10.2.1` (you can change `%gcc@10.2.1` with your compiler).
+
+## Know issues
+
+Depending of the operating system, there might be problems of rpc dependency when compiling pumi with Simmetrix support.
+This is the case on supermucNG.
+An issue is opened, https://github.com/SCOREC/core/issues/367, but not fixed yet.
+
+# Manually compiling dependencies and pumgen
 
 To compile PUMGen, you need the following libraries:
 
