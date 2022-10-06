@@ -26,6 +26,51 @@ e.g. `path_to_17.0-220511` could be `/import/heisenbug-dump/ulrich/myLibs/SimLib
 
 Finally, install with `./spack install pumgen +with_simmetrix %gcc@10.2.1` (you can change `%gcc@10.2.1` with your compiler).
 
+## Installing on a LMU server
+
+In your ~/.bashrc you will need (adapt to your own spack directory)
+```
+    export SPACK_ROOT=/export/dump/ulrich/spack
+    export PATH=$SPACK_ROOT/bin:$PATH
+    . /export/dump/ulrich/spack/share/spack/setup-env.sh
+    export CXXFLAGS="-no-pie -fPIC ${CXXFLAGS}"
+    export FC=mpif90
+    export CXX=mpiCC
+    export CC=mpicc
+```
+Then load gcc with `module load gcc/12.2.0`  
+Install pumgen with `spack install --dirty pumgen +with_simmetrix %gcc@12.2.0`  
+Load the installed module with `spack load pumgen %gcc`.
+For some yet unknown reason, this pumgen is not functional (with simmodeler), so we need to manually recompile it.
+
+Clone the PUMGen repository:
+
+```
+git clone https://github.com/SeisSol/PUMGen.git
+git submodule update --init
+```
+
+edit the CMakeLists as follow (fixes yaml include file not found):
+```diff
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -83,6 +83,8 @@ if (SIMMETRIX)
+     # easi
+     find_package(easi 1.0.0 REQUIRED)
+     target_link_libraries(pumgen PUBLIC easi::easi)
++    find_package(yaml-cpp 0.6 REQUIRED)
++    target_include_directories(pumgen PRIVATE ${YAML_CPP_INCLUDE_DIR})
+ 
+     target_sources(pumgen PUBLIC 
+       ${CMAKE_CURRENT_SOURCE_DIR}/src/input/AnalysisAttributes.cpp
+```
+and finally, install pumgen with:
+```
+mkdir build && cd build
+cmake -DSIMMETRIX=ON -DSIM_MPI=openmpi4 ..
+make -j install
+```
+
 ## Know issues
 
 Depending of the operating system, there might be problems of rpc dependency when compiling pumi with Simmetrix support.
