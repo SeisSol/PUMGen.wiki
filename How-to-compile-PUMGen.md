@@ -120,8 +120,8 @@ Building with Simmetrix support:
 
     mkdir build && cd build
     cmake .. \
-      -DSCOREC_EXTRA_C_FLAGS="-O2 -g -Wall" \
-      -DSCOREC_EXTRA_CXX_FLAGS="-O2 -g -Wall" \
+      -DCMAKE_C_FLAGS="-O2 -g -Wall" \
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
       -DCMAKE_INSTALL_PREFIX=$path_to_pumi \
       -DENABLE_SIMMETRIX=ON \
       -DSIM_MPI=$mpi_name \
@@ -130,7 +130,7 @@ Building with Simmetrix support:
     make -j $ncpu
     make install
 
-Where `$mpi_name` is the mpi implementation (see the name of the preinstalled libSimPartitionedMesh-xxx.a, e.g. mpi, mpich3, openmpi3 or openmpi4. on supermucNG we use mpich3)
+Where `$mpi_name` is the mpi implementation (see the name of the preinstalled libSimPartitionedMesh-xxx.a, e.g. mpi, mpich3, openmpi3 or openmpi4. On SuperMUC-NG we use mpich3).
 
 As an illustration, the different path could be:
 
