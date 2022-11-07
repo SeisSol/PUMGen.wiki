@@ -26,6 +26,32 @@ e.g. `path_to_17.0-220511` could be `/import/heisenbug-dump/ulrich/myLibs/SimLib
 
 Finally, install with `./spack install pumgen +with_simmetrix %gcc@10.2.1` (you can change `%gcc@10.2.1` with your compiler).
 
+## Installing on SuperMUC-NG
+SuperMUC doesnt have the rpc library.
+Hence, we need to install it manually.
+
+1. Get libtirpc from https://www.linuxfromscratch.org/blfs/view/svn/basicnet/libtirpc.html
+2. Unzip, cd into dir.
+3. ./configure --disable-gssapi -prefix=$HOME
+4. make install -j48
+
+Apply patch to PUMGEN:
+
+```patch
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a5e7f24..efd2487 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,6 +48,7 @@ if (PARASOLID)
+   target_compile_definitions(pumgen PUBLIC PARASOLID)
+ endif()
+ 
++target_link_libraries(pumgen PUBLIC /path/to/libtirpc.so.3.0.0)
+ if (NETCDF)
+   find_package(NetCDF REQUIRED)
+   target_sources(pumgen PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/input/NetCDFPartition.cpp)
+```
+
 ## Installing on a LMU server
 
 In your ~/.bashrc you will need (adapt to your own spack directory)
