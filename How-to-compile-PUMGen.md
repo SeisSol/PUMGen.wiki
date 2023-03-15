@@ -128,7 +128,10 @@ Clone PUMI (https://github.com/SCOREC/core) with:
 
     git clone https://github.com/SCOREC/core.git
     cd core
+    git checkout tags/v2.2.7
     git submodule update --init
+
+Only v2.2.7 is currently supported.
 
 Building without Simmetrix support:
 
