@@ -51,7 +51,7 @@ Use `ccmake` to get a GUI which helps you to switch options on and off. Make sur
 
 Note that you should ideally use the same compiler (or at least the same standard library) as for compiling PUMI and HDF5 to avoid linkage and compiler errors.
 
-(NOTE: this version does not use the Symmetrix modeler. For including it, see below)
+(NOTE: these build instructions do not use the Symmetrix modeler. For including it, see below)
 
 ## Optional Dependencies
 
