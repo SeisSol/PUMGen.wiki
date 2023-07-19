@@ -1,3 +1,109 @@
+You may compile PUMgen both with and without spack. For the installation process with spack, see below.
+
+# Compile pumgen and Dependencies Manually
+
+To compile PUMGen, you will need the following libraries:
+
+* HDF5 (>= 1.8 works)
+* PUMI (SCOREC core), in version 2.2.7 (newer versions will not work right now)
+
+Having only these libraries is enough for running the SeisSol examples.
+
+For old SeisSol meshes, you may also install netCDF.
+In addition, you may compile PUMGen with Symmetrix support, see below for details.
+
+## HDF5
+
+Most supercomputers have a pre-built HDF5 module with MPI support, so you may skip this step by loading it.
+Additionally, most package managers (e.g. for Arch Linux) have a pre-built variant with MPI available as well.
+
+For manually compiling it, see the instructions in [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-hdf5) for the installation process. You may need to include the installation path into your `CMAKE_PREFIX_PATH` for it to be found immediately by the PUMgen installation.
+
+## PUMI
+
+Set the environment variable `PREFIX` to a local folder.
+
+Clone and build PUMI (https://github.com/SCOREC/core) with:
+
+    git clone --depth=1 https://github.com/SCOREC/core.git
+    cd core
+    git checkout tags/v2.2.7
+    git submodule update --init
+    mkdir build && cd build
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX
+    make -j $ncpu
+    make install
+
+Only v2.2.7 is currently supported.
+
+## Compiling PUMGen (without Symmetrix)
+
+    git clone --depth=1 --recursive https://github.com/SeisSol/PUMGen.git pumgen
+    cd pumgen
+    mkdir build
+    cd build
+    cmake .. -DSIMMETRIX=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$PREFIX:$CMAKE_PREFIX_PATH
+    make -j $ncpu
+
+Make sure to extend `CMAKE_PREFIX_PATH` to include all your dependencies which you built manually (i.e. PUMI and HDF5).
+
+Use `ccmake` to get a GUI which helps you to switch options on and off. Make sure to not put `$ncpu` too high, as it may overload your CPU or the login node you are working on. Setting `$ncpu` to the number of physical CPUs usually works well.
+
+Note that you should ideally use the same compiler (or at least the same standard library) as for compiling PUMI and HDF5 to avoid linkage and compiler errors.
+
+## Optional Dependencies
+
+### netCDF (optional/deprecated)
+
+NetCDF is required to convert old SeisSol meshes. See [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-netcdf) for the installation process. Though once again, you may check your supercomputer modules or your package manager for a pre-built variant.
+
+### Simmetrix (optional)
+The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the SimModeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
+
+When compiling with simmetrix, you also need to install easi. Follow the instructions [here](https://easyinit.readthedocs.io/en/latest/getting_started.html). Make sure to add the installation folders all to your `CMAKE_PREFIX_PATH` variable.
+
+Next, you will need to build PUMI differently. Once in the cloned PUMI folder, do as follows:
+
+    mkdir build && cd build
+    cmake .. \
+      -DCMAKE_C_FLAGS="-O2 -g -Wall" \
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
+      -DCMAKE_INSTALL_PREFIX=$path_to_pumi \
+      -DENABLE_SIMMETRIX=ON \
+      -DSIM_MPI=$mpi_name \
+      -DSIMMETRIX_LIB_DIR=$path_to_SimModeler_lib \
+      -DSIMMODSUITE_INCLUDE_DIR=$path_to_SimModeler_include_dir
+    make -j $ncpu
+    make install
+
+Where `$mpi_name` is the mpi implementation (see the name of the preinstalled libSimPartitionedMesh-xxx.a, e.g. mpi, mpich3, openmpi3 or openmpi4. On SuperMUC-NG we use mpich3).
+
+As an illustration, the different path could be:
+
+    export myLibs=(set your myLibs here)
+    export path_to_SimModeler=$myLibs/SimModelerLib/16.0-220101/
+    export mpi_name=mpich3
+    export path_to_pumi=$myLibs/core/
+    export path_to_SimModeler_lib=$path_to_SimModeler/lib/x64_rhel8_gcc83
+    export path_to_SimModeler_include_dir=$path_to_SimModeler/include
+    export path_to_hdf5=$HDF5_BASE
+
+Where $myLibs point to the folder where user libraries are installed.
+
+The install process for PUMgen also differs from the one shown above. You will now have to do:
+
+    git clone --depth=1 --recursive https://github.com/SeisSol/PUMGen.git pumgen
+    cd pumgen
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_PREFIX_PATH=$path_to_pumi -DSIMMETRIX=ON \
+        -DSIMMETRIX_ROOT=$path_to_SimModeler -DSIM_MPI=$mpi_name \
+        -DCMAKE_BUILD_TYPE=Release
+    make -j $ncpu
+
+Again, you should ideally use the same compiler (or at least the same standard library) as for compiling PUMI and HDF5 to avoid linkage and compiler errors.
+
+
 # Compiling with spack
 
 ## Without Simmetrix support
@@ -97,96 +203,10 @@ cmake -DSIMMETRIX=ON -DSIM_MPI=openmpi4 ..
 make -j install
 ```
 
-## Know issues
+## Known issues
 
 Depending of the operating system, there might be problems of rpc dependency when compiling pumi with Simmetrix support.
 This is the case on supermucNG.
 An issue is opened, https://github.com/SCOREC/core/issues/367, but not fixed yet.
 
-# Manually compiling dependencies and pumgen
-
-To compile PUMGen, you need the following libraries:
-
-## HDF5
-
-Note that on most supercomputers, HDF5 is preinstalled and this step can be skipped if a hdf5/mpi module is loaded.
-Else, see [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-hdf5) for the installation process.
-
-## netCDF (optional/deprecated)
-
-NetCDF is required to convert old SeisSol meshes.
-See [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-netcdf) for the installation process. 
-
-## Simmetrix (optional)
-The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the SimModeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
-
-When compiling with simmetrix, you also need to install easi. Follow the instructions [here](https://easyinit.readthedocs.io/en/latest/getting_started.html).
-
-## PUMI
-
-Clone PUMI (https://github.com/SCOREC/core) with:
-
-    git clone https://github.com/SCOREC/core.git
-    cd core
-    git checkout tags/v2.2.7
-    git submodule update --init
-
-Only v2.2.7 is currently supported.
-
-Building without Simmetrix support:
-
-    mkdir build && cd build
-    cmake .. \
-      -DCMAKE_C_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_INSTALL_PREFIX=$path_to_pumi
-    make -j $ncpu
-    make install
-
-(depending of the mpi environement, you may need to used `which mpicxx` instead of `which mpiCC`)
-
-Building with Simmetrix support:
-
-    mkdir build && cd build
-    cmake .. \
-      -DCMAKE_C_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_CXX_FLAGS="-O2 -g -Wall" \
-      -DCMAKE_INSTALL_PREFIX=$path_to_pumi \
-      -DENABLE_SIMMETRIX=ON \
-      -DSIM_MPI=$mpi_name \
-      -DSIMMETRIX_LIB_DIR=$path_to_SimModeler_lib \
-      -DSIMMODSUITE_INCLUDE_DIR=$path_to_SimModeler_include_dir
-    make -j $ncpu
-    make install
-
-Where `$mpi_name` is the mpi implementation (see the name of the preinstalled libSimPartitionedMesh-xxx.a, e.g. mpi, mpich3, openmpi3 or openmpi4. On SuperMUC-NG we use mpich3).
-
-As an illustration, the different path could be:
-
-    export myLibs=(set your myLibs here)
-    export path_to_SimModeler=$myLibs/SimModelerLib/16.0-220101/
-    export mpi_name=mpich3
-    export path_to_pumi=$myLibs/core/
-    export path_to_SimModeler_lib=$path_to_SimModeler/lib/x64_rhel8_gcc83
-    export path_to_SimModeler_include_dir=$path_to_SimModeler/include
-    export path_to_hdf5=$HDF5_BASE
-
-Where $myLibs point to the folder where user libraries are installed.
-
-
-
-# Compiling PUMGen
-
-    git clone https://github.com/SeisSol/PUMGen.git
-    git submodule update --init
-    mkdir build
-    cd build
-    cmake .. -DCMAKE_PREFIX_PATH=$path_to_pumi -DSIMMETRIX=ON \
-        -DSIMMETRIX_ROOT=$path_to_SimModeler -DSIM_MPI=$mpi_name \
-        -DCMAKE_BUILD_TYPE=Release\
-        -DCMAKE_C_COMPILER="`which mpicc`" -DCMAKE_CXX_COMPILER="`which mpiCC`"
-    make -j $ncpu
-
-pumgen can be compiled without simmetrix using ``-DSIMMETRIX=OFF``.  
-The argument of ``-DCMAKE_C_COMPILER`` and ``-DCMAKE_CXX_COMPILER`` should match the compiler used for pumi.
 
