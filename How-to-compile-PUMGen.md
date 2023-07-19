@@ -36,7 +36,7 @@ Clone and build PUMI (https://github.com/SCOREC/core) with:
 
 Only v2.2.7 is currently supported.
 
-## Compiling PUMGen (without Symmetrix)
+## Compiling PUMGen
 
     git clone --depth=1 --recursive https://github.com/SeisSol/PUMGen.git pumgen
     cd pumgen
@@ -50,6 +50,8 @@ Make sure to extend `CMAKE_PREFIX_PATH` to include all your dependencies which y
 Use `ccmake` to get a GUI which helps you to switch options on and off. Make sure to not put `$ncpu` too high, as it may overload your CPU or the login node you are working on. Setting `$ncpu` to the number of physical CPUs usually works well.
 
 Note that you should ideally use the same compiler (or at least the same standard library) as for compiling PUMI and HDF5 to avoid linkage and compiler errors.
+
+(NOTE: this version does not use the Symmetrix modeler. For including it, see below)
 
 ## Optional Dependencies
 
