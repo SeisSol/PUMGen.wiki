@@ -45,7 +45,7 @@ Only v2.2.7 is currently supported.
     cmake .. -DSIMMETRIX=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$PREFIX:$CMAKE_PREFIX_PATH
     make -j $ncpu
 
-Make sure to extend `CMAKE_PREFIX_PATH` to include all your dependencies which you built manually (i.e. PUMI and HDF5).
+Make sure to extend `CMAKE_PREFIX_PATH` to include all your dependencies which you built manually (i.e. PUMI and HDF5). Also, `CMAKE_PREFIX_PATH` should include the directory where you installed the dependencies (i.e. what `CMAKE_INSTALL_PREFIX` says, or `--prefix` for automake).
 
 Use `ccmake` to get a GUI which helps you to switch options on and off. Make sure to not put `$ncpu` too high, as it may overload your CPU or the login node you are working on. Setting `$ncpu` to the number of physical CPUs usually works well.
 
