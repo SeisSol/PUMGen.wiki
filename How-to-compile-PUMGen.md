@@ -25,7 +25,7 @@ Set the environment variable `PREFIX` to a local folder.
 
 Clone and build PUMI (https://github.com/SCOREC/core) with:
 
-    git clone --depth=1 https://github.com/SCOREC/core.git
+    git clone https://github.com/SCOREC/core.git
     cd core
     git checkout tags/v2.2.7
     git submodule update --init
