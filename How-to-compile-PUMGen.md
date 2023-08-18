@@ -5,7 +5,7 @@ You may compile PUMgen both with and without spack. For the installation process
 To compile PUMGen, you will need the following libraries:
 
 * HDF5 (>= 1.8 works)
-* PUMI (SCOREC core), in version 2.2.7 (newer versions will not work right now)
+* PUMI (SCOREC core), in version 2.2.7 or newer
 
 Having only these libraries is enough for running the SeisSol examples.
 
@@ -34,7 +34,7 @@ Clone and build PUMI (https://github.com/SCOREC/core) with:
     make -j $ncpu
     make install
 
-Only v2.2.7 is currently supported.
+v2.2.7 has been used successfully, but newer versions may work as well.
 
 ## Compiling PUMGen
 
