@@ -5,6 +5,9 @@ You may compile PUMgen both with and without spack. For the installation process
 To compile PUMGen, you will need the following libraries:
 
 * HDF5 (>= 1.8 works)
+
+Optionally (mandatory up to including v1.0.1), you'd also need to install:
+
 * PUMI (SCOREC core); only version v2.2.8 and above may work for large meshes (exceeding 2147483648 vertices)
 
 Having only these libraries is enough for running the SeisSol examples.
