@@ -30,11 +30,14 @@ Clone and build PUMI (https://github.com/SCOREC/core) with.
 
     git clone https://github.com/SCOREC/core.git
     cd core
+    git checkout tags/v2.2.8
     git submodule update --init
     mkdir build && cd build
     cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX
     make -j $ncpu
     make install
+
+v2.2.8 has been tested successfully. The newer versions may also work.
 
 ## Compiling PUMGen
 
