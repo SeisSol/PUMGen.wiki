@@ -26,7 +26,7 @@ For manually compiling it, see the instructions in [here](https://seissol.readth
 
 Set the environment variable `PREFIX` to a local folder.
 
-Clone and build PUMI (https://github.com/SCOREC/core) with:
+Clone and build PUMI (https://github.com/SCOREC/core) with. Note: if you are receiving errors due to `-WError`, please remove it in `cmake/bob.cmake` from the compiler flags:
 
     git clone https://github.com/SCOREC/core.git
     cd core
