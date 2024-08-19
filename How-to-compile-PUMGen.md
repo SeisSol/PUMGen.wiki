@@ -26,18 +26,15 @@ For manually compiling it, see the instructions in [here](https://seissol.readth
 
 Set the environment variable `PREFIX` to a local folder.
 
-Clone and build PUMI (https://github.com/SCOREC/core) with. Note: if you are receiving errors due to `-WError`, please remove it in `cmake/bob.cmake` from the compiler flags:
+Clone and build PUMI (https://github.com/SCOREC/core) with. 
 
     git clone https://github.com/SCOREC/core.git
     cd core
-    git checkout tags/v2.2.7
     git submodule update --init
     mkdir build && cd build
     cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX
     make -j $ncpu
     make install
-
-v2.2.7 has been used successfully, but newer versions may work as well.
 
 ## Compiling PUMGen
 
