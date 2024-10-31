@@ -22,24 +22,8 @@ Additionally, most package managers (e.g. for Arch Linux) have a pre-built varia
 
 For manually compiling it, see the instructions in [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-hdf5) for the installation process. You may need to include the installation path into your `CMAKE_PREFIX_PATH` for it to be found immediately by the PUMgen installation.
 
-## PUMI
-
-Set the environment variable `PREFIX` to a local folder.
-
-Clone and build PUMI (https://github.com/SCOREC/core) with. 
-
-    git clone https://github.com/SCOREC/core.git
-    cd core
-    git checkout tags/v2.2.8
-    git submodule update --init
-    mkdir build && cd build
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX
-    make -j $ncpu
-    make install
-
-v2.2.8 has been tested successfully. The newer versions may also work.
-
 ## Compiling PUMGen
+Set the environment variable `PREFIX` to a local folder.
 
     git clone --depth=1 --recursive https://github.com/SeisSol/PUMGen.git pumgen
     cd pumgen
@@ -61,6 +45,21 @@ Note that you should ideally use the same compiler (or at least the same standar
 ### netCDF (optional/deprecated)
 
 NetCDF is required to convert old SeisSol meshes. See [here](https://seissol.readthedocs.io/en/latest/compilation.html#installing-netcdf) for the installation process. Though once again, you may check your supercomputer modules or your package manager for a pre-built variant.
+
+### PUMI (mandatory up to v1.0.1, later optional)
+
+Clone and build PUMI (https://github.com/SCOREC/core) with. 
+
+    git clone https://github.com/SCOREC/core.git
+    cd core
+    git checkout tags/v2.2.8
+    git submodule update --init
+    mkdir build && cd build
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX
+    make -j $ncpu
+    make install
+
+v2.2.8 has been tested successfully. The newer versions may also work.
 
 ### Simmetrix (optional)
 The Sim Modeling Suite from Simmetrix is optional. To use it, you need a valid Simmetrix license for the SimModeling Suite library. If you have the license you should be able to download the library from http://simmetrix.com/index.php/support/support-downloads. See [here](https://github.com/SeisSol/Meshing/tree/master/SimModelerDownloadingBuilding) for the installation process. 
