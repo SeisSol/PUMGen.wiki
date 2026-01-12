@@ -1,21 +1,20 @@
-You may compile PUMgen both with and without spack. For the installation process with spack, see below.
+You may compile PUMgen both with and without Spack. For the installation process with Spack, see further down below.
 
 # Compile pumgen and Dependencies Manually
 
-To compile PUMGen, you will need the following libraries:
+To compile PUMGen, you will need the following packages:
 
-* HDF5 (>= 1.8 works)
+* Hdf5 (>= 1.8 works)
 
-Optionally (mandatory up to including v1.0.1), you'd also need to install:
+Having only these libraries is enough for running current SeisSol examples and converting GMSH files.
 
-* PUMI (SCOREC core); only version v2.2.8 and above may work for large meshes (exceeding 2147483648 vertices)
+Optionally, you may also need to install (see below for details):
 
-Having only these libraries is enough for running the SeisSol examples.
+* Simmetrix; if you use Simmodeler for meshing
+* NetCDF for old SeisSol meshes (i.e. roughly pre 2017)
+* PUMI (SCOREC core), for APF mesh support and an alternative (but deprecated) Simmodeler reader. Also mandatory for PUMgen v1.0.1 and earlier. Only version PUMI v2.2.8 and above may work for large meshes (exceeding 2147483648 vertices).
 
-For old SeisSol meshes, you may also install netCDF.
-In addition, you may compile PUMGen with Symmetrix support, see below for details.
-
-## HDF5
+## Hdf5
 
 Most supercomputers have a pre-built HDF5 module with MPI support, so you may skip this step by loading it.
 Additionally, most package managers (e.g. for Arch Linux) have a pre-built variant with MPI available as well.
@@ -29,7 +28,7 @@ Set the environment variable `PREFIX` to a local folder.
     cd pumgen
     mkdir build
     cd build
-    cmake .. -DSIMMETRIX=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$PREFIX:$CMAKE_PREFIX_PATH
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$PREFIX:$CMAKE_PREFIX_PATH -DCMAKE_INSTALL_PREFIX=$PREFIX
     make -j $ncpu
 
 Make sure to extend `CMAKE_PREFIX_PATH` to include all your dependencies which you built manually (i.e. PUMI and HDF5). Also, `CMAKE_PREFIX_PATH` should include the directory where you installed the dependencies (i.e. what `CMAKE_INSTALL_PREFIX` says, or `--prefix` for automake).
@@ -38,7 +37,7 @@ Use `ccmake` to get a GUI which helps you to switch options on and off. Make sur
 
 Note that you should ideally use the same compiler (or at least the same standard library) as for compiling PUMI and HDF5 to avoid linkage and compiler errors.
 
-(NOTE: these build instructions do not use the Symmetrix modeler. For including it, see below)
+(NOTE: these build instructions do not use the Symmetrix modeler. For including it, see the instructions below)
 
 ## Optional Dependencies
 
